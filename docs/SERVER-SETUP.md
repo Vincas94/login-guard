@@ -27,7 +27,7 @@ A sane starting point:
 ```toml
 require_code = false
 language = "lt"          # or "en"
-min_password_length = 12 # 8 is the minimum this mod allows
+min_password_length = 12 # default is 8; 12 or more is recommended
 max_attempts = 5
 lockout_seconds = 60
 login_timeout_seconds = 120
