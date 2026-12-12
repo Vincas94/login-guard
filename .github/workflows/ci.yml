@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install cargo-horizon-mod for the pinned Horizon commit
+        run: |
+          HORIZON_REV="$(python3 -c 'import tomllib; print(tomllib.load(open("horizon-mod.toml", "rb"))["native"]["horizon"])')"
+          cargo install --locked --git https://github.com/horizon-rust/horizon --rev "$HORIZON_REV" cargo-horizon-mod
+
+      - name: Fetch the pinned SDK
+        run: cargo horizon-mod check
+
+      - name: Test and build
+        run: |
+          cargo test
+          cargo horizon-mod build
+          cargo horizon-mod check target/horizon-mod/login_guard.hmod

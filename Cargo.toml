@@ -1,0 +1,12 @@
+[package]
+name = "mod-login-guard"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Login and registration gate for Horizon servers."
+
+[dependencies]
+# The pinned SDK's API crate, fetched into .horizon/sdk/ by any `cargo horizon-mod` command.
+horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api" }
+# Password hashing. Pure Rust; pinned into Cargo.lock by `horizon-launcher native-lock .`.
+argon2 = "0.5"

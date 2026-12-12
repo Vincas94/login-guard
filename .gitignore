@@ -1,0 +1,6 @@
+/target
+/.horizon
+/mod.wasm
+
+.DS_Store
+*.hmod
